@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #0f2e1c;
+  --color-forest-700: #133d24;
+  --color-pine: #1b4a2e;
+  --color-emerald: #2f7d4f;
+  --color-leaf: #4a9b62;
+  --color-sage: #8aa893;
+  --color-mist: #d8e3d6;
+  --color-cream: #f7f4ea;
+  --color-ivory: #fbfaf4;
+  --color-sand: #efe9d8;
+  --color-gold: #c2a14d;
+  --color-gold-soft: #d8c485;
+  --color-bark: #5a4a36;
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-inter);
+  --font-deva: var(--font-deva);
+
+  --shadow-soft: 0 10px 40px -12px rgba(15, 46, 28, 0.18);
+  --shadow-lift: 0 24px 60px -18px rgba(15, 46, 28, 0.28);
+
+  --animate-marquee: marquee 32s linear infinite;
+}
+
+:root {
+  --background: #fbfaf4;
+  --foreground: #16271b;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-emerald);
+    color: var(--color-ivory);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .font-deva {
+    font-family: var(--font-deva), var(--font-display), serif;
+  }
+
+  /* Scroll-reveal: hidden until .is-visible is toggled by the observer */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .leaf-pattern {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(47, 125, 79, 0.18) 1px,
+      transparent 0
+    );
+    background-size: 22px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+  [class*="animate-"] {
+    animation: none !important;
+  }
+}
